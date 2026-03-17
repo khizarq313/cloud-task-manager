@@ -1,0 +1,136 @@
+<section class="dashboard-shell">
+  <header class="hero-card">
+    <div>
+      <p class="eyebrow">Cloud Task Manager</p>
+      <h1>Welcome, {{ userLabel() }}.</h1>
+      <p class="subtitle">
+        Minimal task management with Angular, Firebase Authentication, Realtime Database REST API,
+        and Firebase Hosting readiness.
+      </p>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="metric-card">
+        <strong>{{ tasks().length }}</strong>
+        <span>Total tasks</span>
+      </div>
+      <div class="metric-card">
+        <strong>{{ completedCount() }}</strong>
+        <span>Completed</span>
+      </div>
+      <button (click)="signOut()" class="signout-button" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <section class="content-grid">
+    <article class="editor-card">
+      <div class="section-heading">
+        <h2>{{ editingTaskId() ? 'Edit task' : 'Add task' }}</h2>
+        <p>Tasks are saved with authenticated REST calls to Firebase Realtime Database.</p>
+      </div>
+
+      <form (ngSubmit)="saveTask()" class="task-form">
+        <label>
+          <span>Task title</span>
+          <input
+            [ngModel]="title()"
+            (ngModelChange)="title.set($event)"
+            name="title"
+            placeholder="Prepare deployment checklist"
+            type="text"
+          />
+        </label>
+
+        <label>
+          <span>Notes</span>
+          <textarea
+            [ngModel]="notes()"
+            (ngModelChange)="notes.set($event)"
+            name="notes"
+            placeholder="Keep this brief. The goal is to demonstrate CRUD, not complex workflows."
+            rows="4"
+          ></textarea>
+        </label>
+
+        @if (errorMessage()) {
+          <p class="error-banner">{{ errorMessage() }}</p>
+        }
+
+        <div class="form-actions">
+          <button [disabled]="isSaving()" class="primary-button" type="submit">
+            {{ isSaving() ? 'Saving...' : editingTaskId() ? 'Update task' : 'Create task' }}
+          </button>
+
+          @if (editingTaskId()) {
+            <button (click)="cancelEdit()" class="secondary-button" type="button">Cancel</button>
+          }
+        </div>
+      </form>
+    </article>
+
+    <article class="list-card">
+      <div class="section-heading list-header">
+        <div>
+          <h2>Your tasks</h2>
+          <p>Simple filters keep the demo focused and responsive.</p>
+        </div>
+
+        <div class="filter-row">
+          <button
+            (click)="setFilter('all')"
+            [class.active]="filter() === 'all'"
+            type="button"
+          >
+            All
+          </button>
+          <button
+            (click)="setFilter('active')"
+            [class.active]="filter() === 'active'"
+            type="button"
+          >
+            Active
+          </button>
+          <button
+            (click)="setFilter('done')"
+            [class.active]="filter() === 'done'"
+            type="button"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+
+      @if (isLoading()) {
+        <p class="empty-state">Loading tasks...</p>
+      } @else if (!visibleTasks().length) {
+        <p class="empty-state">No tasks in this view yet. Create one from the panel on the left.</p>
+      } @else {
+        <div class="task-list">
+          @for (task of visibleTasks(); track task.id) {
+            <article class="task-item" [class.completed]="task.completed">
+              <button
+                (click)="toggleTask(task)"
+                [attr.aria-label]="task.completed ? 'Mark task as active' : 'Mark task as done'"
+                class="status-toggle"
+                type="button"
+              >
+                {{ task.completed ? 'Done' : 'Open' }}
+              </button>
+
+              <div class="task-body">
+                <h3>{{ task.title }}</h3>
+                <p>{{ task.notes || 'No notes added.' }}</p>
+                <small>Updated {{ task.updatedAt | date: 'medium' }}</small>
+              </div>
+
+              <div class="task-actions">
+                <button (click)="editTask(task)" type="button">Edit</button>
+                <button (click)="removeTask(task.id)" class="danger" type="button">Delete</button>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </article>
+  </section>
+</section>

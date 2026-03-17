@@ -1,0 +1,81 @@
+<section class="auth-layout">
+  <div class="auth-copy">
+    <p class="eyebrow">Cloud Task Manager</p>
+    <h1>Minimal task tracking with Angular, Firebase Auth, and REST-powered task storage.</h1>
+    <p class="supporting">
+      This sample app is intentionally small. It demonstrates secure sign-in, session persistence,
+      responsive UI, and CRUD operations against Firebase Realtime Database through Angular
+      <code>HttpClient</code>.
+    </p>
+
+    <ul class="feature-list">
+      <li>Angular standalone architecture with TypeScript</li>
+      <li>Firebase Authentication with persistent login sessions</li>
+      <li>Realtime Database REST integration for task operations</li>
+      <li>Firebase Hosting ready for deployment</li>
+    </ul>
+  </div>
+
+  <div class="auth-panel">
+    <div class="panel-card">
+      <p class="panel-kicker">{{ isRegisterMode() ? 'Create account' : 'Welcome back' }}</p>
+      <h2>{{ isRegisterMode() ? 'Start managing tasks in the cloud' : 'Sign in to your workspace' }}</h2>
+
+      <form (ngSubmit)="submit()" class="auth-form">
+        <label>
+          <span>Email</span>
+          <input
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+            autocomplete="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+          />
+        </label>
+
+        <label>
+          <span>Password</span>
+          <input
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)"
+            autocomplete="current-password"
+            name="password"
+            type="password"
+            placeholder="Minimum 6 characters"
+          />
+        </label>
+
+        @if (isRegisterMode()) {
+          <label>
+            <span>Confirm password</span>
+            <input
+              [ngModel]="confirmPassword()"
+              (ngModelChange)="confirmPassword.set($event)"
+              autocomplete="new-password"
+              name="confirmPassword"
+              type="password"
+              placeholder="Repeat password"
+            />
+          </label>
+        }
+
+        @if (errorMessage()) {
+          <p class="error-banner">{{ errorMessage() }}</p>
+        }
+
+        <button [disabled]="isSubmitting()" class="primary-action" type="submit">
+          {{ isSubmitting() ? 'Please wait...' : isRegisterMode() ? 'Create account' : 'Sign in' }}
+        </button>
+      </form>
+
+      <button (click)="toggleMode()" class="ghost-action" type="button">
+        {{
+          isRegisterMode()
+            ? 'Already have an account? Sign in'
+            : 'Need an account? Create one'
+        }}
+      </button>
+    </div>
+  </div>
+</section>

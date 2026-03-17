@@ -1,0 +1,25 @@
+/* You can add global styles to this file, and also import other style files */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(94, 169, 255, 0.18), transparent 35%),
+    linear-gradient(180deg, #f5f8ff 0%, #edf3ff 52%, #e7eef9 100%);
+  color: #132238;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
